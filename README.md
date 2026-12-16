@@ -9,4 +9,4 @@ Write and run C, C++, Java, Python and C# code in the browser, with input, share
 5. Push to GitHub, import in Vercel, add the same variables, deploy.
 
 ## Test locally
-`npm i -g vercel` then `vercel dev` (plain `npm run dev` does not run the API).
+`npx vercel dev --local --yes` starts the frontend and API routes without linking a Vercel account. The local `.env` file must contain valid database credentials and a compiler API key. If the database tables have not been created yet, run `npm run setup` once first. Plain `npm run dev` starts Vite only and does not provide the API routes.

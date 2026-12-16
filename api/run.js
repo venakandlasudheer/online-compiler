@@ -10,13 +10,25 @@ export default async function handler(req, res) {
   const { language, code, stdin } = req.body || {};
   if (!COMPILER[language] || typeof code !== 'string' || !code.trim() || code.length > 65536 || String(stdin ?? '').length > 10000)
     return res.status(400).json({ error: 'Choose a language and write some code (64 KB at most)' });
-  if (await tooMany(req, 6)) return res.status(429).json({ error: 'Too many runs. Wait a minute and try again.' });
+  try {
+    if (await tooMany(req, 6)) return res.status(429).json({ error: 'Too many runs. Wait a minute and try again.' });
+  } catch (error) {
+    console.error('Run rate-limit database error:', error.code || error.message);
+    return res.status(503).json({ error: 'The run service is temporarily unavailable because its rate-limit database cannot be reached.' });
+  }
 
-  const r = await fetch('https://api.onlinecompiler.io/api/run-code-sync/', {
-    method: 'POST',
-    headers: { Authorization: process.env.COMPILER_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ compiler: COMPILER[language], code, input: String(stdin ?? ''), time_limit: 10 }),
-  });
+  let r;
+  try {
+    r = await fetch('https://api.onlinecompiler.io/api/run-code-sync/', {
+      method: 'POST',
+      headers: { Authorization: process.env.COMPILER_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ compiler: COMPILER[language], code, input: String(stdin ?? ''), time_limit: 10 }),
+      signal: AbortSignal.timeout(30000),
+    });
+  } catch (error) {
+    console.error('Compiler service request error:', error.cause?.code || error.name || error.message);
+    return res.status(502).json({ error: 'The compiler service could not be reached. Please try again.' });
+  }
   if (r.status === 401 || r.status === 403) return res.status(502).json({ error: 'The compiler API key was refused. Check COMPILER_API_KEY.' });
   if (r.status === 429) return res.status(429).json({ error: 'The compiler is busy. Try again in a moment.' });
   const d = await r.json().catch(() => ({}));

@@ -2,7 +2,22 @@
   "name": "online-compiler",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build", "setup": "node --env-file=.env setup.js" },
-  "dependencies": { "mysql2": "^3.11.0", "react": "^18.3.1", "react-dom": "^18.3.1" },
-  "devDependencies": { "vite": "^6.0.0" }
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "setup": "node --env-file=.env setup.js"
+  },
+  "dependencies": {
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@uiw/react-codemirror": "^4.25.14",
+    "mysql2": "^3.11.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
 }

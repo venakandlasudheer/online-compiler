@@ -10,7 +10,10 @@ button.plain { background: transparent; color: #2446a8; }
 button:disabled { opacity: .5; cursor: default; }
 .layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
 textarea { width: 100%; font: 14px/1.5 ui-monospace, Menlo, monospace; padding: 10px; border: 1px solid #9aa8c0; border-radius: 4px; tab-size: 4; }
-textarea.code { min-height: 520px; background: #101828; color: #e6edf7; }
+.code-editor { min-width: 0; overflow: hidden; border: 1px solid #28354a; border-radius: 4px; background: #101828; }
+.code-editor .cm-editor { min-height: 520px; font: 14px/1.5 ui-monospace, Menlo, monospace; }
+.code-editor .cm-scroller { overflow: auto; }
+.code-editor .cm-gutters { border-right: 1px solid #28354a; }
 .side { display: grid; gap: 12px; align-content: start; }
 .side label { display: grid; gap: 4px; }
 .side textarea { min-height: 110px; }
@@ -20,4 +23,4 @@ textarea.code { min-height: 520px; background: #101828; color: #e6edf7; }
 .good { color: #1a7a3c; } .bad { color: #a62b2b; }
 .link { word-break: break-all; }
 [role=alert] { color: #a62b2b; }
-@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } textarea.code { min-height: 320px; } }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } .code-editor .cm-editor { min-height: 320px; } }
