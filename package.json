@@ -1,0 +1,8 @@
+{
+  "name": "online-compiler",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "setup": "node --env-file=.env setup.js" },
+  "dependencies": { "mysql2": "^3.11.0", "react": "^18.3.1", "react-dom": "^18.3.1" },
+  "devDependencies": { "vite": "^6.0.0" }
+}
